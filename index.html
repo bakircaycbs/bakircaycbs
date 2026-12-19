@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link rehberi</title>
+<meta name="claude:search" content="A bilingual link guide meant to be embedded in an ArcGIS StoryMap. A Turkish / English button switches the whole page. Each link is a photo card using the linked project's own cover image or map, with a title and one sentence, in a grid, and a list of all links with thumbnails sits at the bottom with a copy button.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4f0,#151719);--card:light-dark(#ffffff,#202326);--ink:light-dark(#1c1c1a,#eeece8);--soft:light-dark(#5b5a55,#a9a7a1);
+--sea:#16394a;--line:light-dark(#e4e0d8,#2e3237)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(24px,4vw,44px);padding-inline:max(4vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+
+header .in{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.brand{display:flex;align-items:center;gap:clamp(14px,2.4vw,28px)}
+.brand img{width:clamp(96px,13vw,150px);height:auto;flex:none}
+h1{margin:0;font:400 clamp(40px,6.4vw,72px)/1 "Instrument Serif",Georgia,serif;letter-spacing:.02em}
+h1 em{font-style:italic;color:#2a8f99}
+.org{display:block;margin-top:10px;font-size:clamp(13px,1.6vw,16px);font-weight:600;color:var(--soft);letter-spacing:.01em}
+.lang{display:flex;flex:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{font:600 13px "Instrument Sans",sans-serif;min-width:40px;min-height:30px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--sea);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid #2b7fa3;outline-offset:3px}
+
+main{padding-top:0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;
+ grid-template-areas:"izmir izmir dmc kur" "izmir izmir kam fee" "lin lin lin lin"}
+.tile{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit}
+.ph{aspect-ratio:16/10;overflow:hidden;background:#ccc}
+.ph img{width:100%;height:100%;object-fit:cover}
+.txt{padding:14px 16px 16px}
+.kind{font-size:13px;font-weight:600;color:var(--soft)}
+.tile h3{margin:2px 0 4px;font-size:20px;line-height:1.15;font-weight:700}
+.tile p{margin:0;color:var(--soft);font-size:15.5px;line-height:1.4}
+@media(prefers-reduced-motion:no-preference){.ph img{transition:transform .4s}.tile:hover .ph img{transform:scale(1.04)}}
+
+.tile.big{position:relative;border:0}
+.tile.big .ph{aspect-ratio:auto;flex:1;min-height:320px}
+.tile.big .txt{position:absolute;inset:auto 0 0 0;padding:60px 22px 22px;background:linear-gradient(transparent,rgba(10,20,28,.85));color:#fff}
+.tile.big .kind,.tile.big p{color:rgba(255,255,255,.85)}
+.tile.big h3{font-size:clamp(26px,3.2vw,38px)}
+
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:3px;aspect-ratio:16/10;overflow:hidden;background:var(--card)}
+.mosaic img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
+
+.tile.wide{flex-direction:row;align-items:center;gap:20px;padding:16px 20px}
+.tile.wide img{width:88px;height:88px;flex:none}
+.tile.wide .txt{padding:0}
+
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"izmir izmir" "dmc kur" "kam fee" "lin lin"}}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"izmir" "dmc" "kur" "kam" "fee" "lin"}.tile.big .ph{min-height:260px}}
+
+.all{background:var(--sea);color:#fff}
+.allhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+h2{margin:0;font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-weight:700}
+#copy{font:600 16px "Instrument Sans",sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer}
+ol.list{margin:0;padding:0;list-style:none}
+ol.list li{display:grid;grid-template-columns:56px minmax(0,15em) minmax(0,1fr);align-items:center;gap:4px 16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+ol.list img{width:56px;height:40px;object-fit:cover;border-radius:6px;background:#fff}
+ol.list b{font-weight:600}
+ol.list a{color:#cfe6f0;overflow-wrap:anywhere;font-size:15px}
+@media(max-width:600px){ol.list li{grid-template-columns:56px minmax(0,1fr)}ol.list a{grid-column:2}}
+.credit{margin:14px 0 0;font-size:13px;color:rgba(255,255,255,.6)}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="in">
+  <div class="brand"><img src="img/logo.png" alt="İzmir Bakırçay CBS Topluluğu" width="240" height="238"><div><h1 id="h1"></h1><span class="org" data-t="org"></span></div></div>
+  <div class="lang" role="group" aria-label="Dil / Language">
+   <button id="btn-tr" type="button" data-l="tr">TR</button>
+   <button id="btn-en" type="button" data-l="en">EN</button>
+  </div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="in grid" id="grid"></div>
+</main>
+
+<section class="band all">
+ <div class="in">
+  <div class="allhead">
+   <h2 data-t="allTitle"></h2>
+   <button id="copy" type="button" data-t="copy"></button>
+  </div>
+  <ol class="list" id="list"></ol>
+  <p class="credit" data-t="credit"></p>
+ </div>
+</section>
+
+<script>
+{
+const IMG={izmir:"img/izmir.jpg",kur:"img/kurtulus.jpg",fee:"img/feelings.jpg",kam:"img/kampus.jpg",logo:"img/topluluk.png",
+ dmc:["img/dmc03.jpg","img/dmc07.jpg","img/dmc17.jpg","img/dmc22.jpg","img/dmc26.jpg","img/dmc24.jpg"]};
+const UI={
+ tr:{title:"Link rehberi",h:"LİNK <em>REHBERİ</em>",org:"İzmir Bakırçay Üniversitesi · CBS Topluluğu",allTitle:"Tüm linkler",copy:"Linkleri kopyala",copied:"Kopyalandı ✓",
+  credit:"Görseller bağlantılı projelerin kendilerinden alındı. Kampüs haritası altlığı: Esri, TomTom, Garmin."},
+ en:{title:"Link guide",h:"LINK <em>GUIDE</em>",org:"İzmir Bakırçay University · GIS Community",allTitle:"All links",copy:"Copy links",copied:"Copied ✓",
+  credit:"Images come from the linked projects themselves. Campus basemap: Esri, TomTom, Garmin."}
+};
+const L=[
+ {id:"izmir",area:"izmir",cls:"big",img:IMG.izmir,url:"https://storymaps.arcgis.com/stories/3f27fad066eb42fcb7790e7999d54c5b",
+  tr:{n:"İzmir Kültür Rotaları",k:"ArcGIS StoryMap",d:"Smyrna'dan Efes'e ve Bergama'ya, antik kentler ve müzeler tek rotada."},
+  en:{n:"İzmir Cultural Routes",k:"ArcGIS StoryMap",d:"Smyrna, Ephesus and Pergamon: ancient cities and museums on one route."}},
+ {id:"30dmc",area:"dmc",mosaic:IMG.dmc,img:IMG.dmc[0],url:"https://sdanacioglu.github.io/30daymapchallenge-2026/koleksiyon.html",
+  tr:{n:"#30DayMapChallenge",k:"Koleksiyon",d:"30 tema, 30 harita: BakırçayCBS öğrencilerinin koleksiyonu."},
+  en:{n:"#30DayMapChallenge",k:"Collection",d:"30 themes, 30 maps by BakırçayCBS students."}},
+ {id:"kurtulus",area:"kur",img:IMG.kur,pos:"72% center",url:"https://georehber.com/kurtulustan-kurulusa",
+  tr:{n:"Kurtuluştan Kuruluşa",k:"Etkileşimli harita",d:"16 Mayıs 1919'dan 29 Ekim 1923'e, 1.628 günlük yolculuk."},
+  en:{n:"From Liberation to Republic",k:"Interactive map",d:"From 16 May 1919 to 29 October 1923: a 1,628-day journey."}},
+ {id:"kampus",area:"kam",img:IMG.kam,pos:"center 40%",url:"https://bakircayuni.maps.arcgis.com/apps/instant/sidebar/index.html?appid=71648cdb18784db2b250b9eb94dbe870",
+  tr:{n:"Kampüs Haritamız",k:"ArcGIS Instant App",d:"Seyrek Yerleşkesi'ni öğrencilerimiz birlikte haritaladı."},
+  en:{n:"Our Campus Map",k:"ArcGIS Instant App",d:"Our students mapped the Seyrek campus together."}},
+ {id:"feelings",area:"fee",img:IMG.fee,pos:"80% center",url:"https://feelings.bakircaycbs.com",
+  tr:{n:"Anadolu'nun Hisleri",k:"Harita projesi",d:"5.000'den fazla türkü, 77 il, dokuz duygu."},
+  en:{n:"Feelings of Anatolia",k:"Map project",d:"5,000+ folk songs, 77 provinces, nine emotions."}},
+ {id:"linkedin",area:"lin",cls:"wide",img:IMG.logo,url:"https://www.linkedin.com/in/izmir-bak%C4%B1r%C3%A7ay-cbs-toplulu%C4%9Fu-49ba323bb",
+  tr:{n:"İzmir Bakırçay CBS Topluluğu",k:"LinkedIn",d:"Etkinliklerimizi ve projelerimizi takip edin."},
+  en:{n:"İzmir Bakırçay GIS Community",k:"LinkedIn",d:"Follow our events and projects."}}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=i=>document.getElementById(i);
+const ext='target="_blank" rel="noopener noreferrer"';
+let lang="tr";
+
+const pic=x=>x.cls==="wide"?`<img src="${x.img}" alt="">`
+ :x.mosaic?`<div class="mosaic">${x.mosaic.map(s=>`<img src="${s}" alt="" loading="lazy">`).join("")}</div>`
+ :`<div class="ph"><img src="${x.img}" alt="" loading="lazy" style="object-position:${x.pos||"center"}"></div>`;
+
+function render(l){
+ lang=l;const u=UI[l];
+ document.documentElement.lang=l;document.title=u.title;$("h1").innerHTML=u.h;
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=u[e.dataset.t]);
+ $("btn-tr").setAttribute("aria-pressed",l==="tr");$("btn-en").setAttribute("aria-pressed",l==="en");
+ $("grid").innerHTML=L.map(x=>`<a class="tile ${x.cls||""}" id="${x.id}" href="${esc(x.url)}" ${ext} style="grid-area:${x.area}">
+  ${pic(x)}<div class="txt"><span class="kind">${esc(x[l].k)}</span><h3>${esc(x[l].n)}</h3><p>${esc(x[l].d)}</p></div></a>`).join("");
+ $("list").innerHTML=L.map(x=>`<li><img src="${x.img}" alt=""><b>${esc(x[l].n)}</b><a href="${esc(x.url)}" ${ext}>${esc(decodeURI(x.url).replace(/^https:\/\/(www\.)?/,""))}</a></li>`).join("");
+ try{localStorage.setItem("linkLang",l)}catch(e){}
+}
+
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{
+ render(b.dataset.l);history.replaceState(null,"","#"+b.dataset.l);
+}));
+
+$("copy").addEventListener("click",async()=>{
+ const txt=L.map(x=>`${x[lang].n}: ${x.url}`).join("\n");
+ try{await navigator.clipboard.writeText(txt);$("copy").textContent=UI[lang].copied;setTimeout(()=>$("copy").textContent=UI[lang].copy,1800)}catch(e){}
+});
+
+addEventListener("claude:export",e=>e.detail.setRows("#list",L.map(x=>({[lang==="tr"?"Ad":"Name"]:x[lang].n,Link:x.url}))));
+
+let start="tr";const h=location.hash.slice(1);
+if(h==="tr"||h==="en")start=h;
+else{try{const s=localStorage.getItem("linkLang");if(s==="tr"||s==="en")start=s}catch(e){}}
+render(start);
+addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(k==="tr"||k==="en")render(k)});
+}
+</script>
+</body>
+</html>
