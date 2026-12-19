@@ -31,32 +31,25 @@ h1 em{font-style:italic;color:#2a8f99}
 button:focus-visible,a:focus-visible{outline:3px solid #2b7fa3;outline-offset:3px}
 
 main{padding-top:0}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;
- grid-template-areas:"izmir izmir dmc kur" "izmir izmir kam fee" "lin lin lin lin"}
-.tile{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit}
-.ph{aspect-ratio:16/10;overflow:hidden;background:#ccc}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.tile{position:relative;display:block;border-radius:18px;overflow:hidden;text-decoration:none;color:#fff;background:#1b2a33}
+.ph{aspect-ratio:16/7;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover}
-.txt{padding:14px 16px 16px}
-.kind{font-size:13px;font-weight:600;color:var(--soft)}
-.tile h3{margin:2px 0 4px;font-size:20px;line-height:1.15;font-weight:700}
-.tile p{margin:0;color:var(--soft);font-size:15.5px;line-height:1.4}
-@media(prefers-reduced-motion:no-preference){.ph img{transition:transform .4s}.tile:hover .ph img{transform:scale(1.04)}}
+.txt{position:absolute;inset:auto 0 0 0;padding:70px 24px 22px;background:linear-gradient(transparent,rgba(10,20,28,.88))}
+.kind{font-size:13px;font-weight:600;color:rgba(255,255,255,.85)}
+.tile h3{margin:2px 0 4px;font-size:clamp(26px,3.2vw,38px);line-height:1.1;font-weight:700}
+.tile p{margin:0;color:rgba(255,255,255,.88);font-size:16px;line-height:1.4;max-width:60ch}
+@media(prefers-reduced-motion:no-preference){.ph img{transition:transform .5s}.tile:hover .ph img{transform:scale(1.03)}}
 
-.tile.big{position:relative;border:0}
-.tile.big .ph{aspect-ratio:auto;flex:1;min-height:320px}
-.tile.big .txt{position:absolute;inset:auto 0 0 0;padding:60px 22px 22px;background:linear-gradient(transparent,rgba(10,20,28,.85));color:#fff}
-.tile.big .kind,.tile.big p{color:rgba(255,255,255,.85)}
-.tile.big h3{font-size:clamp(26px,3.2vw,38px)}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;aspect-ratio:16/7;overflow:hidden}
+.mosaic img{width:100%;height:100%;object-fit:cover;object-position:center 55%}
 
-.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:3px;aspect-ratio:16/10;overflow:hidden;background:var(--card)}
-.mosaic img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.tile.wide{border:1px solid var(--line)}
+.tile .logo-ph{display:flex;align-items:center;justify-content:center;aspect-ratio:16/5;background:#fff;padding:14px}
+.logo-ph img{width:auto;height:100%;object-fit:contain}
+.tile.wide .txt{position:static;background:#16394a;padding:18px 24px 20px}
 
-.tile.wide{flex-direction:row;align-items:center;gap:20px;padding:16px 20px}
-.tile.wide img{width:88px;height:88px;flex:none}
-.tile.wide .txt{padding:0}
-
-@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"izmir izmir" "dmc kur" "kam fee" "lin lin"}.tile.big .ph{aspect-ratio:16/8;flex:none;min-height:0}}
-@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"izmir" "dmc" "kur" "kam" "fee" "lin"}.tile.big .ph{min-height:260px}}
+@media(max-width:600px){.ph,.mosaic{aspect-ratio:4/3}.mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}.txt{padding:60px 18px 18px}.tile .logo-ph{aspect-ratio:16/8}.tile.wide .txt{padding:16px 18px 18px}}
 
 .all{background:var(--sea);color:#fff}
 .allhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
@@ -100,8 +93,8 @@ ol.list a{color:#cfe6f0;overflow-wrap:anywhere;font-size:15px}
 
 <script>
 {
-const IMG={izmir:"img/izmir.jpg",kur:"img/kurtulus.jpg",fee:"img/feelings.jpg",kam:"img/kampus.jpg",logo:"img/topluluk.png",
- dmc:["img/dmc03.jpg","img/dmc07.jpg","img/dmc17.jpg","img/dmc22.jpg","img/dmc26.jpg","img/dmc24.jpg"]};
+const IMG={izmir:"img/izmir.jpg",kur:"img/kurtulus_genis.jpg",fee:"img/feelings_genis.jpg",kam:"img/kampus.jpg",logo:"img/logo.png",
+ dmc:["img/dmc03.jpg","img/dmc07.jpg","img/dmc17.jpg","img/dmc22.jpg"]};
 const UI={
  tr:{title:"Link rehberi",h:"LİNK <em>REHBERİ</em>",org:"İzmir Bakırçay Üniversitesi · CBS Topluluğu",allTitle:"Tüm linkler",copy:"Linkleri kopyala",copied:"Kopyalandı ✓",
   credit:"Görseller bağlantılı projelerin kendilerinden alındı. Kampüs haritası altlığı: Esri, TomTom, Garmin."},
@@ -115,13 +108,13 @@ const L=[
  {id:"30dmc",area:"dmc",mosaic:IMG.dmc,img:IMG.dmc[0],url:"https://sdanacioglu.github.io/30daymapchallenge-2026/koleksiyon.html",
   tr:{n:"#30DayMap​Challenge",k:"Koleksiyon",d:"30 tema, 30 harita: BakırçayCBS öğrencilerinin koleksiyonu."},
   en:{n:"#30DayMap​Challenge",k:"Collection",d:"30 themes, 30 maps by BakırçayCBS students."}},
- {id:"kurtulus",area:"kur",img:IMG.kur,pos:"72% center",url:"https://georehber.com/kurtulustan-kurulusa",
+ {id:"kurtulus",area:"kur",img:IMG.kur,pos:"center 55%",url:"https://georehber.com/kurtulustan-kurulusa",
   tr:{n:"Kurtuluştan Kuruluşa",k:"Etkileşimli harita",d:"16 Mayıs 1919'dan 29 Ekim 1923'e, 1.628 günlük yolculuk."},
   en:{n:"From Liberation to Republic",k:"Interactive map",d:"From 16 May 1919 to 29 October 1923: a 1,628-day journey."}},
  {id:"kampus",area:"kam",img:IMG.kam,pos:"center 40%",url:"https://bakircayuni.maps.arcgis.com/apps/instant/sidebar/index.html?appid=71648cdb18784db2b250b9eb94dbe870",
   tr:{n:"Kampüs Haritamız",k:"ArcGIS Instant App",d:"Seyrek Yerleşkesi'ni öğrencilerimiz birlikte haritaladı."},
   en:{n:"Our Campus Map",k:"ArcGIS Instant App",d:"Our students mapped the Seyrek campus together."}},
- {id:"feelings",area:"fee",img:IMG.fee,pos:"80% center",url:"https://feelings.bakircaycbs.com",
+ {id:"feelings",area:"fee",img:IMG.fee,pos:"center 40%",url:"https://feelings.bakircaycbs.com",
   tr:{n:"Anadolu'nun Hisleri",k:"Harita projesi",d:"5.000'den fazla türkü, 77 il, dokuz duygu."},
   en:{n:"Feelings of Anatolia",k:"Map project",d:"5,000+ folk songs, 77 provinces, nine emotions."}},
  {id:"linkedin",area:"lin",cls:"wide",img:IMG.logo,url:"https://www.linkedin.com/in/izmir-bak%C4%B1r%C3%A7ay-cbs-toplulu%C4%9Fu-49ba323bb",
@@ -133,7 +126,7 @@ const $=i=>document.getElementById(i);
 const ext='target="_blank" rel="noopener noreferrer"';
 let lang="tr";
 
-const pic=x=>x.cls==="wide"?`<img src="${x.img}" alt="">`
+const pic=x=>x.cls==="wide"?`<div class="ph logo-ph"><img src="${x.img}" alt=""></div>`
  :x.mosaic?`<div class="mosaic">${x.mosaic.map(s=>`<img src="${s}" alt="" loading="lazy">`).join("")}</div>`
  :`<div class="ph"><img src="${x.img}" alt="" loading="lazy" style="object-position:${x.pos||"center"}"></div>`;
 
@@ -142,7 +135,7 @@ function render(l){
  document.documentElement.lang=l;document.title=u.title;$("h1").innerHTML=u.h;
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=u[e.dataset.t]);
  $("btn-tr").setAttribute("aria-pressed",l==="tr");$("btn-en").setAttribute("aria-pressed",l==="en");
- $("grid").innerHTML=L.map(x=>`<a class="tile ${x.cls||""}" id="${x.id}" href="${esc(x.url)}" ${ext} style="grid-area:${x.area}">
+ $("grid").innerHTML=L.map(x=>`<a class="tile ${x.cls||""}" id="${x.id}" href="${esc(x.url)}" ${ext}>
   ${pic(x)}<div class="txt"><span class="kind">${esc(x[l].k)}</span><h3>${esc(x[l].n)}</h3><p>${esc(x[l].d)}</p></div></a>`).join("");
  $("list").innerHTML=L.map(x=>`<li><img src="${x.img}" alt=""><b>${esc(x[l].n)}</b><a href="${esc(x.url)}" ${ext}>${esc(decodeURI(x.url).replace(/^https:\/\/(www\.)?/,""))}</a></li>`).join("");
  try{localStorage.setItem("linkLang",l)}catch(e){}
