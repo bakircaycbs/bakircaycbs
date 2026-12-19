@@ -46,7 +46,7 @@ main{padding-top:0}
 
 .tile.wide{border:1px solid var(--line)}
 .tile .logo-ph{display:flex;align-items:center;justify-content:center;aspect-ratio:16/5;background:#fff;padding:14px}
-.logo-ph img{width:auto;height:100%;object-fit:contain}
+.logo-ph img{width:auto;height:58%;object-fit:contain}
 .tile.wide .txt{position:static;background:#16394a;padding:18px 24px 20px}
 
 @media(max-width:600px){.ph,.mosaic{aspect-ratio:4/3}.mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}.txt{padding:60px 18px 18px}.tile .logo-ph{aspect-ratio:16/8}.tile.wide .txt{padding:16px 18px 18px}}
@@ -98,10 +98,13 @@ const IMG={izmir:"img/izmir.jpg",kur:"img/kurtulus_genis.jpg",fee:"img/feelings_
 const UI={
  tr:{title:"Link rehberi",h:"LİNK <em>REHBERİ</em>",org:"İzmir Bakırçay Üniversitesi · CBS Topluluğu",allTitle:"Tüm linkler",copy:"Linkleri kopyala",copied:"Kopyalandı ✓",
   credit:"Görseller bağlantılı projelerin kendilerinden alındı. Kampüs haritası altlığı: Esri, TomTom, Garmin."},
- en:{title:"Link guide",h:"LINK <em>GUIDE</em>",org:"İzmir Bakırçay University · GIS Community",allTitle:"All links",copy:"Copy links",copied:"Copied ✓",
+ en:{title:"Link guide",h:"LINK <em>GUIDE</em>",org:"İzmir Bakırçay Geographic Information Systems Community",allTitle:"All links",copy:"Copy links",copied:"Copied ✓",
   credit:"Images come from the linked projects themselves. Campus basemap: Esri, TomTom, Garmin."}
 };
 const L=[
+ {id:"linkedin",area:"lin",cls:"wide",img:"img/linkedin.svg",url:"https://www.linkedin.com/in/izmir-bak%C4%B1r%C3%A7ay-cbs-toplulu%C4%9Fu-49ba323bb",
+  tr:{n:"İzmir Bakırçay CBS Topluluğu",k:"LinkedIn",d:"Etkinliklerimizi ve projelerimizi takip edin."},
+  en:{n:"İzmir Bakırçay Geographic Information Systems Community",k:"LinkedIn",d:"Follow our events and projects."}},
  {id:"izmir",area:"izmir",cls:"big",img:IMG.izmir,url:"https://storymaps.arcgis.com/stories/3f27fad066eb42fcb7790e7999d54c5b",
   tr:{n:"İzmir Kültür Rotaları",k:"ArcGIS StoryMap",d:"Smyrna'dan Efes'e ve Bergama'ya, antik kentler ve müzeler tek rotada."},
   en:{n:"İzmir Cultural Routes",k:"ArcGIS StoryMap",d:"Smyrna, Ephesus and Pergamon: ancient cities and museums on one route."}},
@@ -117,9 +120,6 @@ const L=[
  {id:"feelings",area:"fee",img:IMG.fee,pos:"center 40%",url:"https://feelings.bakircaycbs.com",
   tr:{n:"Anadolu'nun Hisleri",k:"Harita projesi",d:"5.000'den fazla türkü, 77 il, dokuz duygu."},
   en:{n:"Feelings of Anatolia",k:"Map project",d:"5,000+ folk songs, 77 provinces, nine emotions."}},
- {id:"linkedin",area:"lin",cls:"wide",img:IMG.logo,url:"https://www.linkedin.com/in/izmir-bak%C4%B1r%C3%A7ay-cbs-toplulu%C4%9Fu-49ba323bb",
-  tr:{n:"İzmir Bakırçay CBS Topluluğu",k:"LinkedIn",d:"Etkinliklerimizi ve projelerimizi takip edin."},
-  en:{n:"İzmir Bakırçay GIS Community",k:"LinkedIn",d:"Follow our events and projects."}}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=i=>document.getElementById(i);
